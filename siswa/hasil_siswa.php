@@ -65,316 +65,142 @@ $skor = (float) $hasil["skor_akhir"];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Hasil Kuis - QuizKu</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #FFF9F1;
-            color: #263238;
-            padding-bottom: 40px;
-        }
-
-        .navbar {
-            background: white;
-            padding: 18px 7%;
-            box-shadow: 0 2px 10px #00000010;
-        }
-
-        .logo {
-            color: #FF6B35;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .result-card {
-            background: white;
-            padding: 35px 25px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 5px 20px #0000000c;
-            margin-bottom: 25px;
-        }
-
-        .trophy {
-            font-size: 55px;
-            margin-bottom: 12px;
-        }
-
-        .result-card h1 {
-            color: #FF6B35;
-            margin-bottom: 10px;
-        }
-
-        .score {
-            color: #2563EB;
-            font-size: 55px;
-            font-weight: bold;
-            margin: 20px 0;
-        }
-
-        .score-label {
-            color: #777;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .stat {
-            padding: 18px 10px;
-            border-radius: 12px;
-            background: #FFF9F1;
-        }
-
-        .stat strong {
-            display: block;
-            font-size: 24px;
-            margin-bottom: 7px;
-        }
-
-        .correct {
-            color: #16A34A;
-        }
-
-        .wrong {
-            color: #DC2626;
-        }
-
-        .streak {
-            color: #2563EB;
-        }
-
-        .bonus {
-            display: inline-block;
-            background: #FFD23F;
-            padding: 10px 16px;
-            border-radius: 10px;
-            margin-top: 20px;
-            font-weight: bold;
-        }
-
-        .review-title {
-            margin: 30px 0 15px;
-        }
-
-        .review-card {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 3px 12px #00000008;
-        }
-
-        .review-card h3 {
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .answer-info {
-            margin: 9px 0;
-            line-height: 1.5;
-        }
-
-        .answer-correct {
-            color: #16A34A;
-            font-weight: bold;
-        }
-
-        .answer-wrong {
-            color: #DC2626;
-            font-weight: bold;
-        }
-
-        .explanation {
-            background: #F1F5FF;
-            padding: 14px;
-            border-radius: 10px;
-            margin-top: 15px;
-            line-height: 1.6;
-        }
-
-        .home-button {
-            display: block;
-            width: fit-content;
-            margin: 30px auto;
-            padding: 14px 25px;
-            background: #FF6B35;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        @media (max-width: 500px) {
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .result-card {
-                padding: 25px 18px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
-
 <body>
 
-<header class="navbar">
-    <div class="logo">QuizKu</div>
+<header class="siswa-top">
+    <a href="../index.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
 </header>
 
-<main class="container">
+<main class="quiz-page">
 
-    <section class="result-card">
-
+    <!-- TAMPILAN 1: HASIL AKHIR -->
+    <section id="viewHasil" class="result-hero">
         <div class="trophy">🏆</div>
-
-        <h1>Kuis Selesai!</h1>
-
-        <p>
-            Hebat, <?= htmlspecialchars($hasil["nama_siswa"]) ?>!
-            Kamu sudah menyelesaikan kuis.
-        </p>
-
-        <p style="margin-top: 10px;">
+        <h1>Selamat! 🎉</h1>
+        <p class="muted">
+            <?= htmlspecialchars($hasil["nama_siswa"]) ?> &middot;
             <?= htmlspecialchars($hasil["judul_quiz"]) ?>
         </p>
 
-        <div class="score">
-            <?= number_format($skor, 0) ?>
+        <p style="margin-top:14px;font-weight:600;">Skor Akhir Kamu</p>
+        <div class="big-score"><?= number_format($skor, 0) ?></div>
+
+        <div class="streak-pill">🔥 Answer Streak: <?= (int) $hasil["streak_tertinggi"] ?></div>
+
+        <?php if ($bonus_total > 0): ?>
+            <div><span class="bonus-pill">⭐ Bonus Surprise: +<?= $bonus_total ?> poin</span></div>
+        <?php endif; ?>
+
+        <div class="result-actions">
+            <button type="button" class="btn btn-primary btn-r" onclick="tampil('detail')">Lihat Detail Jawaban</button>
+            <a href="../index.php" class="btn btn-orange btn-r">Kembali ke Beranda</a>
+        </div>
+    </section>
+
+    <!-- TAMPILAN 2: DETAIL JAWABAN -->
+    <section id="viewDetail" class="hidden">
+
+        <div class="panel" style="margin-bottom:16px;">
+            <div class="detail-head">
+                <h1 class="page-title" style="font-size:20px;">📊 Detail Jawaban</h1>
+                <div class="chip chip-score">Skor: <?= number_format($skor, 0) ?></div>
+            </div>
+            <div class="chips">
+                <div class="chip"><span class="dot dot-ok"></span>Benar: <?= (int) $hasil["jumlah_benar"] ?></div>
+                <div class="chip"><span class="dot dot-no"></span>Salah: <?= (int) $hasil["jumlah_salah"] ?></div>
+            </div>
         </div>
 
-        <div class="score-label">Nilai Akhir Kamu</div>
+        <?php foreach ($daftar_soal as $index => $item): ?>
 
-        <div class="stats">
+            <?php
+            $id_soal = (string) $item["id_soal"];
 
-            <div class="stat">
-                <strong class="correct">
-                    <?= (int) $hasil["jumlah_benar"] ?>
-                </strong>
-                Jawaban Benar
-            </div>
+            // Ambil jawaban peserta berdasarkan ID soal
+            $pilihan = strtoupper(
+                (string) ($jawaban_peserta[$id_soal] ?? "")
+            );
 
-            <div class="stat">
-                <strong class="wrong">
-                    <?= (int) $hasil["jumlah_salah"] ?>
-                </strong>
-                Jawaban Salah
-            </div>
+            $huruf_benar = strtoupper($item["jawaban_benar"]);
 
-            <div class="stat">
-                <strong class="streak">
-                    <?= (int) $hasil["streak_tertinggi"] ?> 🔥
-                </strong>
-                Streak Tertinggi
-            </div>
+            $opsi = [
+                "A" => $item["opsi_a"],
+                "B" => $item["opsi_b"],
+                "C" => $item["opsi_c"],
+                "D" => $item["opsi_d"]
+            ];
 
-        </div>
+            $benar = ($pilihan !== "" && $pilihan === $huruf_benar);
+            ?>
 
-        <div class="bonus">
-            ⭐ Bonus Surprise: +<?= $bonus_total ?> poin
+            <article class="answer-card">
+
+                <h4>
+                    <?= $index + 1 ?>. <?= htmlspecialchars($item["pertanyaan"]) ?>
+                    <?php if ((int) $item["is_surprise"] === 1): ?>
+                        <span class="badge badge-star">⭐ Surprise</span>
+                    <?php endif; ?>
+                </h4>
+
+                <?php if ($benar): ?>
+
+                    <div class="ans ans-key">
+                        <b>Jawaban Kamu (Benar)</b>
+                        <?= $pilihan ?>. <?= htmlspecialchars($opsi[$pilihan]) ?>
+                    </div>
+
+                <?php else: ?>
+
+                    <?php if (isset($opsi[$pilihan])): ?>
+                        <div class="ans ans-bad">
+                            <b>Jawaban Kamu (Salah)</b>
+                            <?= $pilihan ?>. <?= htmlspecialchars($opsi[$pilihan]) ?>
+                        </div>
+                    <?php else: ?>
+                        <div class="ans ans-empty">
+                            <b>Jawaban Kamu (Tidak dijawab)</b>
+                            Tidak dijawab
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="ans ans-key">
+                        <b>Jawaban Benar</b>
+                        <?= $huruf_benar ?>. <?= htmlspecialchars($opsi[$huruf_benar] ?? "") ?>
+                    </div>
+
+                <?php endif; ?>
+
+                <div class="explain">
+                    <strong>💡 Pembahasan:</strong><br>
+                    <?= nl2br(htmlspecialchars(
+                        $item["penjelasan"] ?: "Belum ada pembahasan untuk soal ini."
+                    )) ?>
+                </div>
+
+            </article>
+
+        <?php endforeach; ?>
+
+        <div class="result-actions">
+            <button type="button" class="btn btn-ghost btn-r" onclick="tampil('hasil')">‹ Kembali ke Skor</button>
+            <a href="../index.php" class="btn btn-orange btn-r">Kembali ke Beranda</a>
         </div>
 
     </section>
 
-    <h2 class="review-title">📚 Pembahasan Jawaban</h2>
-
-    <?php foreach ($daftar_soal as $index => $item): ?>
-
-        <?php
-        $id_soal = (string) $item["id_soal"];
-
-        // Ambil jawaban peserta berdasarkan ID soal
-        $pilihan = strtoupper(
-            (string) ($jawaban_peserta[$id_soal] ?? "")
-        );
-
-        $huruf_benar = strtoupper($item["jawaban_benar"]);
-
-        $opsi = [
-            "A" => $item["opsi_a"],
-            "B" => $item["opsi_b"],
-            "C" => $item["opsi_c"],
-            "D" => $item["opsi_d"]
-        ];
-
-        $benar = ($pilihan !== "" && $pilihan === $huruf_benar);
-        ?>
-
-        <section class="review-card">
-
-            <h3>
-                Soal <?= $index + 1 ?>.
-                <?= htmlspecialchars($item["pertanyaan"]) ?>
-            </h3>
-
-            <?php if ((int) $item["is_surprise"] === 1): ?>
-                <div class="bonus">⭐ Surprise Question</div>
-            <?php endif; ?>
-
-            <p class="answer-info">
-                Jawaban kamu:
-
-                <?php if (isset($opsi[$pilihan])): ?>
-
-                    <strong class="<?= $benar ? 'answer-correct' : 'answer-wrong' ?>">
-                        <?= $pilihan ?>.
-                        <?= htmlspecialchars($opsi[$pilihan]) ?>
-                        <?= $benar ? '✓' : '✗' ?>
-                    </strong>
-
-                <?php else: ?>
-
-                    <strong class="answer-wrong">
-                        Tidak dijawab
-                    </strong>
-
-                <?php endif; ?>
-            </p>
-
-            <p class="answer-info">
-                Jawaban benar:
-
-                <strong class="answer-correct">
-                    <?= $huruf_benar ?>.
-                    <?= htmlspecialchars($opsi[$huruf_benar] ?? "") ?>
-                </strong>
-            </p>
-
-            <div class="explanation">
-                <strong>💡 Pembahasan:</strong><br>
-
-                <?= nl2br(htmlspecialchars(
-                    $item["penjelasan"] ?: "Belum ada pembahasan untuk soal ini."
-                )) ?>
-            </div>
-
-        </section>
-
-    <?php endforeach; ?>
-
-    <a href="index.php" class="home-button">
-        Kembali ke Beranda
-    </a>
-
 </main>
+
+<script>
+function tampil(nama) {
+    document.getElementById("viewHasil").classList.toggle("hidden", nama !== "hasil");
+    document.getElementById("viewDetail").classList.toggle("hidden", nama !== "detail");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
 
 </body>
 </html>

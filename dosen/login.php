@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = trim($_POST["username"]);
     $password = $_POST["password"];
 
-    $stmt = mysqli_prepare($conn,
+    $stmt = mysqli_prepare($conn, 
         "SELECT id_dosen, username, password FROM dosen WHERE username = ?"
     );
 
@@ -33,6 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     mysqli_stmt_close($stmt);
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>

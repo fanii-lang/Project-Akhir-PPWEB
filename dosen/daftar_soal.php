@@ -59,311 +59,67 @@ $stmt->close();
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Daftar Soal - QuizKu</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #FFFDF8;
-    color: #263238;
-}
-
-.navbar {
-    background: white;
-    padding: 20px 8%;
-    box-shadow: 0 2px 10px rgba(0,0,0,.04);
-}
-
-.logo {
-    color: #FF6B35;
-    font-size: 27px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: #2563EB;
-}
-
-.container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
-.back {
-    display: inline-block;
-    margin-bottom: 22px;
-    color: #2563EB;
-    text-decoration: none;
-}
-
-.header {
-    margin-bottom: 25px;
-}
-
-.header h1 {
-    margin-bottom: 9px;
-}
-
-.header p {
-    color: #777;
-    font-size: 14px;
-}
-
-.quiz-info {
-    background: #FFF0E8;
-    padding: 16px 20px;
-    border-radius: 13px;
-    margin-bottom: 22px;
-    font-size: 14px;
-}
-
-.question-card {
-    background: white;
-    padding: 23px;
-    border-radius: 17px;
-    margin-bottom: 18px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.05);
-}
-
-.question-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.question-number {
-    color: #2563EB;
-    font-weight: bold;
-}
-
-.surprise {
-    background: #FFF0B8;
-    color: #9A6700;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.question-text {
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 17px;
-    line-height: 1.6;
-}
-
-.options {
-    display: grid;
-    gap: 10px;
-}
-
-.option {
-    background: #F8F9FC;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.correct {
-    background: #E8F7ED;
-    color: #187A3D;
-    font-weight: bold;
-}
-
-.explanation {
-    background: #F0F5FF;
-    padding: 13px;
-    border-radius: 10px;
-    margin-top: 15px;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.btn {
-    display: inline-block;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 9px;
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.edit {
-    background: #2563EB;
-}
-
-.delete {
-    background: #E5484D;
-}
-
-.add {
-    background: #FF6B35;
-    margin-bottom: 22px;
-}
-
-.empty {
-    background: white;
-    padding: 35px;
-    text-align: center;
-    border-radius: 17px;
-    color: #777;
-}
-
-.empty p {
-    margin-top: 10px;
-}
-
-@media (max-width: 500px) {
-    .question-card {
-        padding: 17px;
-    }
-
-    .actions {
-        flex-direction: column;
-    }
-
-    .btn {
-        text-align: center;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Soal - QuizKu</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
-
 <body>
 
-<nav class="navbar">
-    <div class="logo">Quiz<span>Ku</span> ✨</div>
-</nav>
-
-<main class="container">
-
-    <a href="daftar_kuis.php" class="back">
-        ← Kembali ke Daftar Kuis
-    </a>
-
-    <section class="header">
-        <h1>Daftar Soal 📚</h1>
-        <p>
-            Lihat dan kelola seluruh pertanyaan dalam kuis kamu.
-        </p>
-    </section>
-
-    <div class="quiz-info">
-        <strong><?= htmlspecialchars($kuis["judul_quiz"]) ?></strong><br>
-        Kode Kuis:
-        <?= htmlspecialchars($kuis["kode_quiz"]) ?><br>
-        Total Soal: <?= count($daftar_soal) ?>
+<header class="topbar">
+    <a href="dashboard.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
+    <div class="user">
+        Halo, <?= htmlspecialchars($_SESSION["username"] ?? "Dosen") ?>!
+        <span class="avatar"><?= htmlspecialchars(substr($_SESSION["username"] ?? "D", 0, 1)) ?></span>
     </div>
+</header>
 
-    <a
-        href="tambah_soal.php?id=<?= $id_quiz ?>"
-        class="btn add">
-        + Tambah Soal Baru
-    </a>
+<main class="page">
+
+    <a href="daftar_kuis.php" class="back">← Kembali Daftar Kuis</a>
+
+    <div class="soal-head">
+        <div>
+            <h1 class="page-title">Soal: <?= htmlspecialchars($kuis["judul_quiz"]) ?></h1>
+            <p class="page-sub" style="margin-bottom:0">
+                Kelola soal dalam kuis ini. Kode kuis:
+                <strong><?= htmlspecialchars($kuis["kode_quiz"]) ?></strong>
+            </p>
+        </div>
+        <div class="chip">Total Soal: <?= count($daftar_soal) ?></div>
+    </div>
 
     <?php if (count($daftar_soal) > 0): ?>
 
-        <?php foreach ($daftar_soal as $index => $soal): ?>
+        <div class="panel" style="padding:8px 22px;">
 
-            <div class="question-card">
+            <?php foreach ($daftar_soal as $index => $soal): ?>
 
-                <div class="question-top">
-                    <span class="question-number">
-                        Soal <?= $index + 1 ?>
-                    </span>
+                <div class="soal-row">
+                    <div class="soal-num"><?= $index + 1 ?></div>
 
-                    <?php if ((int)$soal["is_surprise"] === 1): ?>
-                        <span class="surprise">
-                            ⭐ Surprise Question
-                        </span>
-                    <?php endif; ?>
-                </div>
-
-                <div class="question-text">
-                    <?= nl2br(htmlspecialchars($soal["pertanyaan"])) ?>
-                </div>
-
-                <div class="options">
-
-                    <?php
-                    $pilihan = [
-                        "A" => $soal["opsi_a"],
-                        "B" => $soal["opsi_b"],
-                        "C" => $soal["opsi_c"],
-                        "D" => $soal["opsi_d"]
-                    ];
-                    ?>
-
-                    <?php foreach ($pilihan as $huruf => $isi): ?>
-
-                        <div class="option <?= $soal["jawaban_benar"] === $huruf ? 'correct' : '' ?>">
-                            <?= $huruf ?>.
-                            <?= htmlspecialchars($isi) ?>
-
-                            <?php if ($soal["jawaban_benar"] === $huruf): ?>
-                                ✓ Jawaban benar
+                    <div class="soal-body">
+                        <div class="soal-q"><?= nl2br(htmlspecialchars($soal["pertanyaan"])) ?></div>
+                        <div class="soal-meta">
+                            <span class="badge">Kunci: <?= htmlspecialchars($soal["jawaban_benar"]) ?></span>
+                            <?php if ((int)$soal["is_surprise"] === 1): ?>
+                                <span class="badge badge-star">⭐ Surprise +<?= (int)$soal["bonus_poin"] ?></span>
                             <?php endif; ?>
                         </div>
-
-                    <?php endforeach; ?>
-
-                </div>
-
-                <?php if (!empty($soal["penjelasan"])): ?>
-                    <div class="explanation">
-                        <strong>💡 Pembahasan:</strong><br>
-                        <?= nl2br(htmlspecialchars($soal["penjelasan"])) ?>
                     </div>
-                <?php endif; ?>
 
-                <?php if ((int)$soal["is_surprise"] === 1): ?>
-                    <p style="margin-top:12px; font-size:13px; color:#9A6700;">
-                        Bonus: <?= (int)$soal["bonus_poin"] ?> poin
-                    </p>
-                <?php endif; ?>
-
-                <div class="actions">
-
-                    <a
-                        href="edit_soal.php?id=<?= (int)$soal["id_soal"] ?>"
-                        class="btn edit">
-                        ✏️ Edit Soal
-                    </a>
-
-                    <a
-                        href="hapus_soal.php?id=<?= (int)$soal["id_soal"] ?>"
-                        class="btn delete"
-                        onclick="return confirm('Yakin ingin menghapus soal ini?')">
-                        🗑 Hapus Soal
-                    </a>
-
+                    <div class="soal-actions">
+                        <a href="edit_soal.php?id=<?= (int)$soal["id_soal"] ?>"
+                           class="btn btn-blue btn-r btn-sm">✏️ Edit</a>
+                        <button type="button" class="btn btn-red btn-r btn-sm"
+                                onclick="bukaHapus(<?= (int)$soal["id_soal"] ?>)">Hapus</button>
+                    </div>
                 </div>
 
-            </div>
+            <?php endforeach; ?>
 
-        <?php endforeach; ?>
+        </div>
 
     <?php else: ?>
 
@@ -374,7 +130,44 @@ body {
 
     <?php endif; ?>
 
+    <div style="text-align:center; margin-top:22px;">
+        <a href="tambah_soal.php?id=<?= $id_quiz ?>" class="btn btn-orange btn-r">＋ Tambah Soal</a>
+    </div>
+
 </main>
+
+<!-- MODAL KONFIRMASI HAPUS SOAL -->
+<div class="modal" id="modalHapus">
+    <div class="modal-box">
+        <button type="button" class="modal-x" onclick="tutupHapus()" aria-label="Tutup">×</button>
+        <div class="modal-ic">🗑️</div>
+        <h3>Yakin ingin menghapus soal ini?</h3>
+        <p>Soal akan dihapus permanen dari kuis ini.</p>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost btn-r btn-sm" onclick="tutupHapus()">Batal</button>
+            <a href="#" id="hapusLink" class="btn btn-red btn-r btn-sm">Ya, Hapus</a>
+        </div>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById("modalHapus");
+
+function bukaHapus(id) {
+    document.getElementById("hapusLink").href = "hapus_soal.php?id=" + id;
+    modal.classList.add("show");
+}
+function tutupHapus() {
+    modal.classList.remove("show");
+}
+modal.addEventListener("click", function (e) {
+    if (e.target === modal) tutupHapus();
+});
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") tutupHapus();
+});
+</script>
 
 </body>
 </html>

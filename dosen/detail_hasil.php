@@ -113,387 +113,45 @@ function tampilkanJawaban($huruf, $item) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Detail Hasil Peserta - QuizKu</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #FFF9F1;
-            color: #263238;
-        }
-
-        .navbar {
-            background: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px #00000010;
-        }
-
-        .logo {
-            color: #FF6B35;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 950px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #2563EB;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .back:hover {
-            text-decoration: underline;
-        }
-
-        .page-title {
-            margin-bottom: 20px;
-        }
-
-        .page-title h1 {
-            font-size: 27px;
-            margin-bottom: 8px;
-        }
-
-        .page-title p {
-            color: #777;
-        }
-
-        .info-card {
-            background: white;
-            padding: 25px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px #0000000c;
-            margin-bottom: 25px;
-        }
-
-        .info-card h2 {
-            color: #FF6B35;
-            margin-bottom: 18px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .info-item span {
-            display: block;
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 6px;
-        }
-
-        .info-item strong {
-            font-size: 16px;
-        }
-
-        .score-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .score-card {
-            background: white;
-            padding: 20px 12px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 5px 20px #0000000c;
-        }
-
-        .score-card span {
-            display: block;
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-
-        .score-card strong {
-            font-size: 25px;
-        }
-
-        .score-card.nilai strong {
-            color: #FF6B35;
-        }
-
-        .score-card.benar strong {
-            color: #16A34A;
-        }
-
-        .score-card.salah strong {
-            color: #DC2626;
-        }
-
-        .score-card.streak strong {
-            color: #2563EB;
-        }
-
-        .question-card {
-            background: white;
-            padding: 25px;
-            border-radius: 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 5px 20px #0000000c;
-        }
-
-        .question-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .question-number {
-            color: #2563EB;
-            font-weight: bold;
-        }
-
-        .surprise {
-            background: #FFD23F;
-            padding: 7px 11px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .question-text {
-            font-size: 17px;
-            line-height: 1.6;
-            margin-bottom: 18px;
-        }
-
-        .answer-box {
-            padding: 13px 15px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-
-        .answer-box span {
-            font-weight: bold;
-        }
-
-        .answer-box.peserta {
-            background: #EFF4FF;
-            border: 1px solid #C7D7FE;
-        }
-
-        .answer-box.benar {
-            background: #DCFCE7;
-            border: 1px solid #86EFAC;
-        }
-
-        .answer-box.salah {
-            background: #FEE2E2;
-            border: 1px solid #FCA5A5;
-        }
-
-        .answer-box.kosong {
-            background: #FFF7ED;
-            border: 1px solid #FED7AA;
-        }
-
-        .status {
-            display: inline-block;
-            margin-top: 8px;
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .status.benar {
-            background: #DCFCE7;
-            color: #15803D;
-        }
-
-        .status.salah {
-            background: #FEE2E2;
-            color: #B91C1C;
-        }
-
-        .status.kosong {
-            background: #FFF7ED;
-            color: #C2410C;
-        }
-
-        .explanation {
-            background: #FFF9E5;
-            border-left: 4px solid #FFD23F;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-            line-height: 1.6;
-        }
-
-        .explanation strong {
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .bonus-text {
-            color: #D97706;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .empty {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            text-align: center;
-        }
-
-        @media (max-width: 650px) {
-            .navbar {
-                padding: 15px 5%;
-            }
-
-            .container {
-                margin-top: 25px;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .score-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .question-card {
-                padding: 20px;
-            }
-
-            .page-title h1 {
-                font-size: 23px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
-
 <body>
 
-<header class="navbar">
-    <div class="logo">QuizKu</div>
+<header class="topbar">
+    <a href="dashboard.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
+    <div class="user">
+        Halo, <?= htmlspecialchars($_SESSION["username"] ?? "Dosen") ?>!
+        <span class="avatar"><?= htmlspecialchars(substr($_SESSION["username"] ?? "D", 0, 1)) ?></span>
+    </div>
 </header>
 
-<main class="container">
+<main class="page">
 
-    <a href="hasil.php" class="back">
-        ← Kembali ke Hasil Kuis
-    </a>
+    <a href="hasil.php" class="back">← Kembali ke Hasil Kuis</a>
 
-    <div class="page-title">
-        <h1>Detail Hasil Peserta 📋</h1>
-        <p>Lihat jawaban dan pembahasan setiap soal peserta.</p>
-    </div>
+    <div class="panel" style="margin-bottom:18px;">
+        <div class="detail-head">
+            <h1 class="page-title" style="font-size:20px;">📋 Detail Jawaban</h1>
+            <div class="chip chip-score">Skor: <?= number_format((float) $data_hasil["skor_akhir"], 2) ?></div>
+        </div>
 
-    <section class="info-card">
-        <h2>Informasi Peserta</h2>
+        <div class="chips">
+            <div class="chip"><span class="dot dot-ok"></span>Benar: <?= (int) $data_hasil["jumlah_benar"] ?></div>
+            <div class="chip"><span class="dot dot-no"></span>Salah: <?= (int) $data_hasil["jumlah_salah"] ?></div>
+            <div class="chip">🔥 Streak: <?= (int) $data_hasil["streak_tertinggi"] ?></div>
+            <?php if ($bonus_total > 0): ?>
+                <div class="chip">⭐ Bonus: +<?= $bonus_total ?> poin</div>
+            <?php endif; ?>
+        </div>
 
         <div class="info-grid">
-            <div class="info-item">
-                <span>Nama Peserta</span>
-                <strong>
-                    <?= htmlspecialchars($data_hasil["nama_siswa"]) ?>
-                </strong>
-            </div>
-
-            <div class="info-item">
-                <span>Judul Kuis</span>
-                <strong>
-                    <?= htmlspecialchars($data_hasil["judul_quiz"]) ?>
-                </strong>
-            </div>
-
-            <div class="info-item">
-                <span>Kode Kuis</span>
-                <strong>
-                    <?= htmlspecialchars($data_hasil["kode_quiz"]) ?>
-                </strong>
-            </div>
-
-            <div class="info-item">
-                <span>Waktu Selesai</span>
-                <strong>
-                    <?= htmlspecialchars($data_hasil["waktu_selesai"]) ?>
-                </strong>
-            </div>
+            <div><span>Nama Peserta</span><strong><?= htmlspecialchars($data_hasil["nama_siswa"]) ?></strong></div>
+            <div><span>Judul Kuis</span><strong><?= htmlspecialchars($data_hasil["judul_quiz"]) ?></strong></div>
+            <div><span>Kode Kuis</span><strong><?= htmlspecialchars($data_hasil["kode_quiz"]) ?></strong></div>
+            <div><span>Waktu Selesai</span><strong><?= htmlspecialchars($data_hasil["waktu_selesai"]) ?></strong></div>
         </div>
-    </section>
-
-    <div class="score-grid">
-
-        <div class="score-card nilai">
-            <span>Nilai Akhir</span>
-            <strong>
-                <?= number_format((float) $data_hasil["skor_akhir"], 2) ?>
-            </strong>
-        </div>
-
-        <div class="score-card benar">
-            <span>Jawaban Benar</span>
-            <strong>
-                <?= (int) $data_hasil["jumlah_benar"] ?>
-            </strong>
-        </div>
-
-        <div class="score-card salah">
-            <span>Jawaban Salah</span>
-            <strong>
-                <?= (int) $data_hasil["jumlah_salah"] ?>
-            </strong>
-        </div>
-
-        <div class="score-card streak">
-            <span>Streak Tertinggi</span>
-            <strong>
-                <?= (int) $data_hasil["streak_tertinggi"] ?>
-            </strong>
-        </div>
-
-    </div>
-
-    <section class="info-card">
-        <h2>Informasi Tambahan ⭐</h2>
-
-        <p>
-            Total soal:
-            <strong><?= $total_soal ?></strong>
-        </p>
-
-        <p style="margin-top: 10px;">
-            Bonus Surprise Question:
-            <strong style="color:#FF6B35;">
-                +<?= $bonus_total ?> poin
-            </strong>
-        </p>
-    </section>
-
-    <div class="page-title">
-        <h1>Review Jawaban Peserta</h1>
-        <p>Berikut jawaban yang diberikan peserta untuk setiap soal.</p>
     </div>
 
     <?php if ($total_soal > 0): ?>
@@ -515,58 +173,45 @@ function tampilkanJawaban($huruf, $item) {
                     : ($jawaban_peserta === null ? "Tidak Dijawab" : "Salah");
             ?>
 
-            <article class="question-card">
+            <article class="answer-card">
 
-                <div class="question-top">
-                    <div class="question-number">
-                        Soal <?= $index + 1 ?>
+                <h4>
+                    <?= $index + 1 ?>. <?= nl2br(htmlspecialchars($item["pertanyaan"])) ?>
+                    <?php if ((int) $item["is_surprise"] === 1): ?>
+                        <span class="badge badge-star">⭐ Surprise</span>
+                    <?php endif; ?>
+                </h4>
+
+                <?php if ($status_benar): ?>
+
+                    <div class="ans ans-key">
+                        <b>Jawaban Peserta (Benar)</b>
+                        <?= htmlspecialchars(tampilkanJawaban($jawaban_peserta, $item)) ?>
                     </div>
 
-                    <?php if ((int) $item["is_surprise"] === 1): ?>
-                        <div class="surprise">
-                            ⭐ SURPRISE QUESTION
-                        </div>
-                    <?php endif; ?>
-                </div>
+                <?php else: ?>
 
-                <div class="question-text">
-                    <?= nl2br(htmlspecialchars($item["pertanyaan"])) ?>
-                </div>
+                    <div class="ans <?= $jawaban_peserta === null ? 'ans-empty' : 'ans-bad' ?>">
+                        <b>Jawaban Peserta (<?= $teks_status ?>)</b>
+                        <?= htmlspecialchars(tampilkanJawaban($jawaban_peserta, $item)) ?>
+                    </div>
 
-                <div class="answer-box peserta">
-                    <span>Jawaban Peserta:</span><br>
+                    <div class="ans ans-key">
+                        <b>Kunci Jawaban</b>
+                        <?= htmlspecialchars(tampilkanJawaban($jawaban_benar, $item)) ?>
+                    </div>
 
-                    <?= htmlspecialchars(
-                        tampilkanJawaban($jawaban_peserta, $item)
-                    ) ?>
-                </div>
+                <?php endif; ?>
 
-                <div class="answer-box benar">
-                    <span>Kunci Jawaban:</span><br>
-
-                    <?= htmlspecialchars(
-                        tampilkanJawaban($jawaban_benar, $item)
-                    ) ?>
-                </div>
-
-                <span class="status <?= $kelas_status ?>">
-                    <?= $teks_status ?>
-                </span>
-
-                <?php if (
-                    (int) $item["is_surprise"] === 1 &&
-                    $status_benar
-                ): ?>
-                    <div class="bonus-text">
-                        ⭐ Peserta mendapatkan bonus
-                        +<?= (int) $item["bonus_poin"] ?> poin!
+                <?php if ((int) $item["is_surprise"] === 1 && $status_benar): ?>
+                    <div class="bonus-note">
+                        ⭐ Peserta mendapatkan bonus +<?= (int) $item["bonus_poin"] ?> poin!
                     </div>
                 <?php endif; ?>
 
                 <?php if (!empty($item["penjelasan"])): ?>
-                    <div class="explanation">
-                        <strong>💡 Pembahasan:</strong>
-
+                    <div class="explain">
+                        <strong>💡 Pembahasan:</strong><br>
                         <?= nl2br(htmlspecialchars($item["penjelasan"])) ?>
                     </div>
                 <?php endif; ?>

@@ -70,177 +70,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ikut Kuis - QuizKu</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #FFFDF8;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    color: #263238;
-}
-
-.container {
-    width: 100%;
-    max-width: 460px;
-    background: white;
-    padding: 38px;
-    border-radius: 25px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.07);
-}
-
-.logo {
-    text-align: center;
-    font-size: 29px;
-    font-weight: 800;
-    color: #FF6B35;
-}
-
-.logo span {
-    color: #2563EB;
-}
-
-.icon {
-    text-align: center;
-    font-size: 60px;
-    margin: 22px 0 12px;
-}
-
-h1 {
-    text-align: center;
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.description {
-    text-align: center;
-    color: #777;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 28px;
-}
-
-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    font-size: 14px;
-    margin-bottom: 20px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #2563EB;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    background: #FF6B35;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #E95725;
-}
-
-.error {
-    background: #FFE5E0;
-    color: #C0392B;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin-top: 22px;
-    color: #2563EB;
-    text-decoration: none;
-    font-size: 14px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk ke Kuis - QuizKu</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
+<body class="auth-page">
 
-<body>
+<div class="auth-card">
+    <a href="../index.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
 
-<div class="container">
-
-    <div class="logo">Quiz<span>Ku</span> ✨</div>
-
-    <div class="icon">🎯</div>
-
-    <h1>Siap Ikut Kuis?</h1>
-
-    <p class="description">
-        Masukkan nama dan kode kuis yang diberikan dosen.
-        Bersiaplah untuk tantangan seru!
-    </p>
+    <div style="font-size:46px;margin:6px 0 0;">👥</div>
+    <h2>Masuk ke Kuis</h2>
+    <p class="sub">Masukkan nama dan kode kuis untuk mulai mengerjakan.</p>
 
     <?php if ($error != ""): ?>
-        <div class="error">
-            <?= htmlspecialchars($error) ?>
-        </div>
+        <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
     <?php endif; ?>
 
     <form method="POST">
+        <div class="form-group">
+            <label>Nama Anda</label>
+            <input type="text" name="nama_siswa" class="form-control"
+                   placeholder="Contoh: Budi Santoso" maxlength="100" required>
+        </div>
 
-        <label>Nama Peserta</label>
-        <input
-            type="text"
-            name="nama_siswa"
-            placeholder="Masukkan nama kamu"
-            maxlength="100"
-            required
-        >
+        <div class="form-group">
+            <label>Kode Kuis</label>
+            <input type="text" name="kode_quiz" class="form-control"
+                   placeholder="Contoh: 264BD7" maxlength="20"
+                   style="text-transform:uppercase;" required>
+        </div>
 
-        <label>Kode Kuis</label>
-        <input
-            type="text"
-            name="kode_quiz"
-            placeholder="Contoh: A1B2C3"
-            maxlength="20"
-            required
-        >
-
-        <button type="submit">
-            Mulai Tantangan →
-        </button>
-
+        <button type="submit" class="btn btn-primary btn-block">Mulai Quiz</button>
     </form>
 
-    <a href="../index.php" class="back">
-        ← Kembali ke halaman utama
-    </a>
-
+    <a href="../index.php" class="back-link">← Kembali ke Beranda</a>
 </div>
 
 </body>

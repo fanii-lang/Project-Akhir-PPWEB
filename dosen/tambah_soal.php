@@ -94,240 +94,85 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tambah Soal - QuizKu</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #FFFDF8;
-    color: #263238;
-}
-
-.navbar {
-    background: white;
-    padding: 20px 8%;
-    box-shadow: 0 2px 10px rgba(0,0,0,.04);
-}
-
-.logo {
-    color: #FF6B35;
-    font-size: 27px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: #2563EB;
-}
-
-.container {
-    max-width: 750px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
-.back {
-    display: inline-block;
-    color: #2563EB;
-    text-decoration: none;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: white;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.05);
-}
-
-h1 {
-    font-size: 26px;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-label {
-    display: block;
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-input[type="text"], textarea, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 11px;
-    margin-bottom: 20px;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 90px;
-}
-
-input:focus, textarea:focus, select:focus {
-    border-color: #2563EB;
-}
-
-.option-label {
-    background: #FFF0C2;
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 7px;
-    margin-bottom: 8px;
-}
-
-.surprise {
-    background: #FFF8DD;
-    padding: 16px;
-    border-radius: 12px;
-    margin-bottom: 22px;
-    font-size: 14px;
-}
-
-.surprise input {
-    margin-right: 7px;
-}
-
-button {
-    width: 100%;
-    background: #FF6B35;
-    color: white;
-    border: none;
-    padding: 15px;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #E95725;
-}
-
-.message {
-    padding: 13px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-.error {
-    background: #FFE5E0;
-    color: #C0392B;
-}
-
-.success {
-    background: #E1F7E9;
-    color: #237A42;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Soal - QuizKu</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
-
 <body>
 
-<nav class="navbar">
-    <div class="logo">Quiz<span>Ku</span> ✨</div>
-</nav>
+<header class="topbar">
+    <a href="dashboard.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
+    <div class="user">
+        Halo, <?= htmlspecialchars($_SESSION["username"] ?? "Dosen") ?>!
+        <span class="avatar"><?= htmlspecialchars(substr($_SESSION["username"] ?? "D", 0, 1)) ?></span>
+    </div>
+</header>
 
-<div class="container">
+<main class="page">
 
-    <a href="daftar_kuis.php" class="back">
-        ← Kembali ke Daftar Kuis
-    </a>
+    <a href="daftar_soal.php?id=<?= (int)$id_quiz ?>" class="back">← Kembali ke Daftar Soal</a>
 
-    <div class="card">
+    <div class="panel">
 
-        <h1>Tambah Soal ✏️</h1>
-
-        <p class="subtitle">
-            Kuis: <strong><?= htmlspecialchars($kuis["judul_quiz"]) ?></strong>
+        <h1 class="page-title">＋ Tambah Soal Baru</h1>
+        <p class="page-sub">
+            Kuis: <strong><?= htmlspecialchars($kuis["judul_quiz"]) ?></strong>.
+            Masukkan soal dan pilihan jawabannya.
         </p>
 
         <?php if ($error != ""): ?>
-            <div class="message error">
-                <?= htmlspecialchars($error) ?>
-            </div>
+            <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
 
         <?php if ($success != ""): ?>
-            <div class="message success">
-                <?= htmlspecialchars($success) ?>
-            </div>
+            <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
         <?php endif; ?>
 
         <form method="POST">
 
-            <label>Pertanyaan</label>
-            <textarea
-                name="pertanyaan"
-                placeholder="Tuliskan pertanyaan kuis..."
-                required
-            ></textarea>
+            <div class="field">
+                <label>Pertanyaan</label>
+                <textarea name="pertanyaan" class="form-control"
+                          placeholder="Contoh: Apa itu PHP?" required></textarea>
+            </div>
 
-            <label><span class="option-label">A</span> Pilihan A</label>
-            <input type="text" name="opsi_a" placeholder="Masukkan pilihan A" required>
+            <div class="field">
+                <label>Pilihan Jawaban</label>
 
-            <label><span class="option-label">B</span> Pilihan B</label>
-            <input type="text" name="opsi_b" placeholder="Masukkan pilihan B" required>
+                <?php foreach (["A", "B", "C", "D"] as $huruf): ?>
+                    <div class="opt-row">
+                        <input type="radio" name="jawaban_benar" value="<?= $huruf ?>"
+                               title="Tandai sebagai jawaban benar" required>
+                        <span class="opt-letter"><?= $huruf ?></span>
+                        <input type="text" name="opsi_<?= strtolower($huruf) ?>" class="form-control"
+                               placeholder="Jawaban <?= $huruf ?>" required>
+                    </div>
+                <?php endforeach; ?>
 
-            <label><span class="option-label">C</span> Pilihan C</label>
-            <input type="text" name="opsi_c" placeholder="Masukkan pilihan C" required>
+                <div class="hint">Klik bulatan di sebelah kiri untuk menandai jawaban yang benar.</div>
+            </div>
 
-            <label><span class="option-label">D</span> Pilihan D</label>
-            <input type="text" name="opsi_d" placeholder="Masukkan pilihan D" required>
+            <div class="field">
+                <label>Pembahasan</label>
+                <textarea name="penjelasan" class="form-control"
+                          placeholder="Berikan penjelasan singkat mengenai jawaban..." required></textarea>
+            </div>
 
-            <label>Jawaban yang Benar</label>
-            <select name="jawaban_benar" required>
-                <option value="">-- Pilih Jawaban --</option>
-                <option value="A">A</option>
-                <option value="B">B</option>
-                <option value="C">C</option>
-                <option value="D">D</option>
-            </select>
-
-            <label>Penjelasan Jawaban</label>
-            <textarea
-                name="penjelasan"
-                placeholder="Berikan penjelasan singkat mengenai jawaban..."
-                required
-            ></textarea>
-
-            <div class="surprise">
+            <div class="surprise-box">
                 <label>
                     <input type="checkbox" name="is_surprise" value="1">
                     ⭐ Jadikan Surprise Question (+10 poin)
                 </label>
-
-                <p style="color:#777; margin-top:7px;">
-                    Soal khusus yang memberikan bonus poin jika dijawab benar.
-                </p>
+                <p>Soal khusus yang memberikan bonus poin jika dijawab benar.</p>
             </div>
 
-            <button type="submit">
-                Simpan Soal →
-            </button>
+            <button type="submit" class="btn btn-orange btn-r btn-block">Simpan Soal</button>
 
         </form>
-
     </div>
-</div>
+</main>
 
 </body>
 </html>

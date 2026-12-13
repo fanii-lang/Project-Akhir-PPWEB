@@ -80,194 +80,73 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Edit Kuis - QuizKu</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #FFFDF8;
-    color: #263238;
-}
-
-.navbar {
-    background: white;
-    padding: 20px 8%;
-    box-shadow: 0 2px 10px rgba(0,0,0,.04);
-}
-
-.logo {
-    color: #FF6B35;
-    font-size: 27px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: #2563EB;
-}
-
-.container {
-    max-width: 650px;
-    margin: 45px auto;
-    padding: 0 20px;
-}
-
-.back {
-    display: inline-block;
-    margin-bottom: 22px;
-    color: #2563EB;
-    text-decoration: none;
-}
-
-.card {
-    background: white;
-    padding: 28px;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.05);
-}
-
-h1 {
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 9px;
-    font-size: 14px;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-input:focus {
-    outline: none;
-    border-color: #2563EB;
-}
-
-.info {
-    background: #F0F5FF;
-    padding: 13px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    font-size: 13px;
-}
-
-.error {
-    background: #FDECEC;
-    color: #C62828;
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    font-size: 14px;
-}
-
-.submit {
-    width: 100%;
-    padding: 14px;
-    background: #FF6B35;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.submit:hover {
-    background: #E85A27;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Kuis - QuizKu</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
-
 <body>
 
-<nav class="navbar">
-    <div class="logo">Quiz<span>Ku</span> ✨</div>
-</nav>
-
-<main class="container">
-
-    <a href="daftar_kuis.php" class="back">
-        ← Kembali ke Daftar Kuis
-    </a>
-
-    <div class="card">
-
-        <h1>✏️ Edit Data Kuis</h1>
-
-        <p class="subtitle">
-            Ubah informasi kuis sesuai kebutuhanmu.
-        </p>
-
-        <div class="info">
-            Kode kuis:
-            <strong><?= htmlspecialchars($kuis["kode_quiz"]) ?></strong>
-            <br>
-            Kode ini tidak berubah ketika data kuis diedit.
-        </div>
-
-        <?php if ($pesan_error !== ""): ?>
-            <div class="error">
-                <?= htmlspecialchars($pesan_error) ?>
-            </div>
-        <?php endif; ?>
-
-        <form method="POST">
-
-            <div class="form-group">
-                <label>Judul Kuis</label>
-                <input
-                    type="text"
-                    name="judul_quiz"
-                    maxlength="100"
-                    value="<?= htmlspecialchars($kuis["judul_quiz"]) ?>"
-                    required>
-            </div>
-
-            <div class="form-group">
-                <label>Durasi (menit)</label>
-                <input
-                    type="number"
-                    name="durasi"
-                    min="1"
-                    max="300"
-                    value="<?= (int)$kuis["durasi"] ?>"
-                    required>
-            </div>
-
-            <button type="submit" class="submit">
-                Simpan Perubahan
-            </button>
-
-        </form>
-
+<header class="topbar">
+    <a href="dashboard.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
+    <div class="user">
+        Halo, <?= htmlspecialchars($_SESSION["username"] ?? "Dosen") ?>!
+        <span class="avatar"><?= htmlspecialchars(substr($_SESSION["username"] ?? "D", 0, 1)) ?></span>
     </div>
+</header>
 
-</main>
+<div class="app">
+
+    <aside class="sidebar">
+        <a href="dashboard.php">🏠 Dashboard</a>
+        <a href="buat_kuis.php">📝 Buat Kuis</a>
+        <a href="daftar_kuis.php" class="active">📚 Kelola Kuis</a>
+        <a href="hasil.php">📊 Hasil</a>
+        <a href="logout.php">🚪 Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <a href="daftar_kuis.php" class="back">← Kembali ke Kelola Kuis</a>
+
+        <h1 class="page-title">✏️ Edit Data Kuis</h1>
+        <p class="page-sub">Ubah informasi kuis sesuai kebutuhanmu.</p>
+
+        <div class="panel panel-narrow">
+
+            <div class="code-box">
+                <span class="cb-ic">🔑</span>
+                <div>
+                    <div class="cb-label">Kode kuis</div>
+                    <div class="cb-code"><?= htmlspecialchars($kuis["kode_quiz"]) ?></div>
+                    <small>Kode ini tidak berubah ketika data kuis diedit.</small>
+                </div>
+            </div>
+
+            <?php if ($pesan_error !== ""): ?>
+                <div class="alert alert-error"><?= htmlspecialchars($pesan_error) ?></div>
+            <?php endif; ?>
+
+            <form method="POST">
+                <div class="field">
+                    <label>Judul Kuis</label>
+                    <input type="text" name="judul_quiz" class="form-control" maxlength="100"
+                           value="<?= htmlspecialchars($kuis["judul_quiz"]) ?>" required>
+                </div>
+
+                <div class="field">
+                    <label>Durasi (menit)</label>
+                    <input type="number" name="durasi" class="form-control" min="1" max="300"
+                           value="<?= (int)$kuis["durasi"] ?>" required>
+                </div>
+
+                <button type="submit" class="btn btn-orange btn-r btn-block">Simpan Perubahan</button>
+            </form>
+
+        </div>
+    </main>
+</div>
 
 </body>
 </html>

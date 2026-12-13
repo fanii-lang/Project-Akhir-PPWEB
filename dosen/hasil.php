@@ -60,228 +60,68 @@ $rata_rata = $total_peserta > 0
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Hasil Kuis - QuizKu</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #FFF9F1;
-            color: #263238;
-        }
-
-        .navbar {
-            background: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px #00000010;
-        }
-
-        .logo {
-            color: #FF6B35;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .header {
-            margin-bottom: 25px;
-        }
-
-        .header h1 {
-            margin-bottom: 8px;
-        }
-
-        .header p {
-            color: #777;
-        }
-
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-bottom: 25px;
-        }
-
-        .summary-card {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px #00000008;
-        }
-
-        .summary-card p {
-            color: #777;
-            margin-bottom: 10px;
-        }
-
-        .summary-card h2 {
-            font-size: 30px;
-            color: #2563EB;
-        }
-
-        .table-card {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px #00000008;
-            overflow: hidden;
-        }
-
-        .table-card h2 {
-            margin-bottom: 20px;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 950px;
-        }
-
-        th, td {
-            padding: 14px 12px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-
-        th {
-            background: #FFF9F1;
-            color: #555;
-            font-size: 14px;
-        }
-
-        td {
-            font-size: 14px;
-        }
-
-        .score {
-            color: #2563EB;
-            font-weight: bold;
-        }
-
-        .detail-button {
-            display: inline-block;
-            padding: 9px 13px;
-            background: #2563EB;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .detail-button:hover {
-            background: #1D4ED8;
-        }
-
-        .empty {
-            text-align: center;
-            padding: 35px;
-            color: #777;
-        }
-
-        .back-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 13px 20px;
-            background: #FF6B35;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 16px 5%;
-            }
-
-            .container {
-                margin-top: 25px;
-            }
-
-            .summary {
-                grid-template-columns: 1fr;
-            }
-
-            .table-card {
-                padding: 15px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
-
 <body>
 
-<header class="navbar">
-    <div class="logo">QuizKu</div>
+<header class="topbar">
+    <a href="dashboard.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
+    <div class="user">
+        Halo, <?= htmlspecialchars($_SESSION["username"] ?? "Dosen") ?>!
+        <span class="avatar"><?= htmlspecialchars(substr($_SESSION["username"] ?? "D", 0, 1)) ?></span>
+    </div>
 </header>
 
-<main class="container">
+<div class="app">
 
-    <section class="header">
-        <h1>📊 Hasil Kuis Peserta</h1>
-        <p>
-            Lihat perkembangan dan nilai peserta yang mengerjakan kuis kamu.
-        </p>
-    </section>
+    <aside class="sidebar">
+        <a href="dashboard.php">🏠 Dashboard</a>
+        <a href="buat_kuis.php">📝 Buat Kuis</a>
+        <a href="daftar_kuis.php">📚 Kelola Kuis</a>
+        <a href="hasil.php" class="active">📊 Hasil</a>
+        <a href="logout.php">🚪 Logout</a>
+    </aside>
 
-    <section class="summary">
+    <main class="main">
 
-        <div class="summary-card">
-            <p>Total Peserta Mengerjakan</p>
-            <h2><?= $total_peserta ?></h2>
+        <h1 class="page-title">📊 Hasil Kuis Peserta</h1>
+        <p class="page-sub">Lihat nilai dan perkembangan peserta yang mengerjakan kuis kamu.</p>
+
+        <div class="stats" style="max-width:520px;">
+            <div class="stat-card">
+                <div class="stat-icon ic-green">👥</div>
+                <div class="label">Total Peserta Mengerjakan</div>
+                <div class="value"><?= $total_peserta ?></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon ic-purple">📊</div>
+                <div class="label">Rata-rata Nilai</div>
+                <div class="value"><?= number_format($rata_rata, 2) ?></div>
+            </div>
         </div>
 
-        <div class="summary-card">
-            <p>Rata-rata Nilai</p>
-            <h2><?= number_format($rata_rata, 2) ?></h2>
-        </div>
+        <div class="panel">
+            <h2 style="margin-bottom:14px;">Daftar Hasil Peserta</h2>
 
-    </section>
-
-    <section class="table-card">
-
-        <h2>Daftar Hasil Peserta</h2>
-
-        <div class="table-wrapper">
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama Peserta</th>
-                        <th>Judul Kuis</th>
-                        <th>Kode Kuis</th>
-                        <th>Nilai</th>
-                        <th>Benar</th>
-                        <th>Salah</th>
-                        <th>Streak 🔥</th>
-                        <th>Waktu Selesai</th>
-                        <th>Detail</th>
-                    </tr>
-                </thead>
-
-                <tbody>
+            <div class="table-wrap">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Peserta</th>
+                            <th>Judul Kuis</th>
+                            <th>Kode</th>
+                            <th>Nilai</th>
+                            <th>Benar</th>
+                            <th>Salah</th>
+                            <th>Streak 🔥</th>
+                            <th>Waktu Selesai</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
 
                     <?php if ($total_peserta > 0): ?>
 
@@ -289,45 +129,17 @@ $rata_rata = $total_peserta > 0
 
                             <tr>
                                 <td><?= $index + 1 ?></td>
-
-                                <td>
-                                    <?= htmlspecialchars($item["nama_siswa"]) ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($item["judul_quiz"]) ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($item["kode_quiz"]) ?>
-                                </td>
-
-                                <td class="score">
-                                    <?= number_format((float) $item["skor_akhir"], 2) ?>
-                                </td>
-
+                                <td><?= htmlspecialchars($item["nama_siswa"]) ?></td>
+                                <td><?= htmlspecialchars($item["judul_quiz"]) ?></td>
+                                <td><?= htmlspecialchars($item["kode_quiz"]) ?></td>
+                                <td><span class="score-pill"><?= number_format((float) $item["skor_akhir"], 2) ?></span></td>
                                 <td><?= (int) $item["jumlah_benar"] ?></td>
-
                                 <td><?= (int) $item["jumlah_salah"] ?></td>
-
+                                <td><?= (int) $item["streak_tertinggi"] ?></td>
+                                <td><?= date("d-m-Y H:i", strtotime($item["waktu_selesai"])) ?></td>
                                 <td>
-                                    <?= (int) $item["streak_tertinggi"] ?>
-                                </td>
-
-                                <td>
-                                    <?= date(
-                                        "d-m-Y H:i",
-                                        strtotime($item["waktu_selesai"])
-                                    ) ?>
-                                </td>
-
-                                <td>
-                                    <a
-                                        href="detail_hasil.php?id=<?= (int) $item["id_hasil"] ?>"
-                                        class="detail-button"
-                                    >
-                                        Lihat Detail
-                                    </a>
+                                    <a href="detail_hasil.php?id=<?= (int) $item["id_hasil"] ?>"
+                                       class="btn btn-blue btn-r btn-sm">Lihat Detail</a>
                                 </td>
                             </tr>
 
@@ -336,25 +148,20 @@ $rata_rata = $total_peserta > 0
                     <?php else: ?>
 
                         <tr>
-                            <td colspan="10" class="empty">
+                            <td colspan="10" class="tbl-empty">
                                 Belum ada peserta yang mengerjakan kuis.
                             </td>
                         </tr>
 
                     <?php endif; ?>
 
-                </tbody>
-            </table>
-
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-    </section>
-
-    <a href="dashboard.php" class="back-button">
-        ← Kembali ke Dashboard
-    </a>
-
-</main>
+    </main>
+</div>
 
 </body>
 </html>

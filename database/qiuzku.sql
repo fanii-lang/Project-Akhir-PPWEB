@@ -62,3 +62,18 @@ CREATE TABLE hasil (
         REFERENCES siswa(id_siswa)
         ON DELETE CASCADE
 );
+
+-- 6. TABEL DETAIL HASIL (jawaban peserta per soal)
+CREATE TABLE IF NOT EXISTS detail_hasil (
+    id_detail INT AUTO_INCREMENT PRIMARY KEY,
+    id_hasil INT NOT NULL,
+    id_soal INT NOT NULL,
+    jawaban_peserta CHAR(1) NULL,
+    is_benar TINYINT(1) DEFAULT 0,
+    FOREIGN KEY (id_hasil)
+        REFERENCES hasil(id_hasil)
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_soal)
+        REFERENCES soal(id_soal)
+        ON DELETE CASCADE
+);

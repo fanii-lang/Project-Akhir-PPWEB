@@ -59,219 +59,51 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Dosen - QuizKu</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #FFFDF8;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .register-container {
-            width: 100%;
-            max-width: 430px;
-            background: white;
-            padding: 38px;
-            border-radius: 25px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-        }
-
-        .logo {
-            text-align: center;
-            font-size: 28px;
-            font-weight: 800;
-            color: #FF6B35;
-        }
-
-        .logo span {
-            color: #2563EB;
-        }
-
-        .icon {
-            text-align: center;
-            font-size: 50px;
-            margin: 20px 0 12px;
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 10px;
-            color: #263238;
-        }
-
-        .description {
-            text-align: center;
-            color: #777;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ddd;
-            border-radius: 11px;
-            font-size: 14px;
-            margin-bottom: 17px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #2563EB;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #FF6B35;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #E95725;
-        }
-
-        .message {
-            padding: 12px;
-            border-radius: 9px;
-            font-size: 13px;
-            text-align: center;
-            margin-bottom: 18px;
-        }
-
-        .error {
-            background: #FFE5E0;
-            color: #C0392B;
-        }
-
-        .success {
-            background: #E1F7E9;
-            color: #237A42;
-        }
-
-        .success a {
-            display: block;
-            margin-top: 8px;
-            color: #237A42;
-            font-weight: bold;
-        }
-
-        .login {
-            text-align: center;
-            font-size: 14px;
-            margin-top: 22px;
-            color: #777;
-        }
-
-        .login a {
-            color: #2563EB;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #2563EB;
-            text-decoration: none;
-            font-size: 14px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
+<body class="auth-page">
 
-<body>
-
-<div class="register-container">
-
-    <div class="logo">Quiz<span>Ku</span> ✨</div>
-
-    <div class="icon">📝</div>
-
+<div class="auth-card">
+    <a href="../index.php" class="logo"><span class="ic">🏆</span> QuizKu</a>
     <h2>Buat Akun Dosen</h2>
-
-    <p class="description">
-        Daftar sekarang dan mulai buat kuis serumu!
-    </p>
+    <p class="sub">Daftar sekarang dan mulai buat kuis serumu!</p>
 
     <?php if ($error != ""): ?>
-        <div class="message error">
-            <?= htmlspecialchars($error) ?>
-        </div>
+        <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
     <?php endif; ?>
 
     <?php if ($success != ""): ?>
-        <div class="message success">
+        <div class="alert alert-success">
             <?= htmlspecialchars($success) ?>
-            <a href="login.php">Login sekarang →</a>
+            <a href="login.php"><strong>Login sekarang →</strong></a>
         </div>
     <?php endif; ?>
 
     <form method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" class="form-control" placeholder="Buat username"
+                   minlength="4" maxlength="50" required>
+        </div>
 
-        <label>Username</label>
-        <input
-            type="text"
-            name="username"
-            placeholder="Buat username"
-            minlength="4"
-            maxlength="50"
-            required
-        >
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Buat password"
+                   minlength="6" required>
+        </div>
 
-        <label>Password</label>
-        <input
-            type="password"
-            name="password"
-            placeholder="Buat password"
-            minlength="6"
-            required
-        >
+        <div class="form-group">
+            <label>Konfirmasi Password</label>
+            <input type="password" name="konfirmasi" class="form-control" placeholder="Ulangi password"
+                   minlength="6" required>
+        </div>
 
-        <label>Konfirmasi Password</label>
-        <input
-            type="password"
-            name="konfirmasi"
-            placeholder="Ulangi password"
-            minlength="6"
-            required
-        >
-
-        <button type="submit">Daftar Akun →</button>
-
+        <button type="submit" class="btn btn-orange btn-block">Daftar Akun →</button>
     </form>
 
-    <div class="login">
-        Sudah punya akun?
-        <a href="login.php">Login di sini</a>
-    </div>
-
-    <a href="../index.php" class="back">
-        ← Kembali ke halaman utama
-    </a>
-
+    <p class="auth-foot">Sudah punya akun? <a href="login.php">Login di sini</a></p>
+    <a href="../index.php" class="back-link">← Kembali ke halaman utama</a>
 </div>
 
 </body>
