@@ -214,237 +214,43 @@ $judul_quiz = $_SESSION["judul_quiz"] ?? "Kuis QuizKu";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kerjakan Kuis - QuizKu</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #FFF9F1;
-            color: #263238;
-        }
-
-        .navbar {
-            background: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px #00000010;
-        }
-
-        .logo {
-            color: #FF6B35;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .timer {
-            background: #FFD23F;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .quiz-info {
-            margin-bottom: 20px;
-        }
-
-        .quiz-info h2 {
-            margin-bottom: 8px;
-        }
-
-        .progress-box {
-            background: #eee;
-            height: 9px;
-            border-radius: 20px;
-            margin-top: 15px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            background: #2563EB;
-            height: 100%;
-            width: 0%;
-            transition: width 0.3s;
-        }
-
-        .question-card {
-            background: white;
-            padding: 30px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px #0000000c;
-        }
-
-        .question-number {
-            color: #2563EB;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .surprise {
-            display: inline-block;
-            background: #FFD23F;
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .question-text {
-            font-size: 19px;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        .option {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border: 2px solid #eee;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .option:hover {
-            border-color: #2563EB;
-            background: #F1F5FF;
-        }
-
-        .option:has(input:checked) {
-            border-color: #2563EB;
-            background: #EFF4FF;
-        }
-
-        .option input {
-            accent-color: #2563EB;
-            width: 17px;
-            height: 17px;
-        }
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        button {
-            border: none;
-            padding: 13px 22px;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .btn-prev {
-            background: #eee;
-        }
-
-        .btn-next {
-            background: #2563EB;
-            color: white;
-        }
-
-        .btn-submit {
-            background: #FF6B35;
-            color: white;
-            display: none;
-        }
-
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .error {
-            background: #FFE4E0;
-            color: #B42318;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-
-        @media (max-width: 550px) {
-            .navbar {
-                padding: 15px 5%;
-            }
-
-            .container {
-                margin-top: 25px;
-            }
-
-            .question-card {
-                padding: 20px;
-            }
-
-            .navigation button {
-                padding: 12px;
-                font-size: 13px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
 </head>
-
 <body>
 
-<header class="navbar">
-    <div class="logo">QuizKu</div>
-    <div class="timer">
-        ⏱️ <span id="timer">00:00</span>
-    </div>
+<header class="siswa-top">
+    <a href="#" class="logo" onclick="return false;"><span class="ic">🏆</span> QuizKu</a>
+    <div class="timer-pill" id="timerPill">⏱ <span id="timer">00:00:00</span></div>
+    <div class="counter" id="counter">1/<?= $total_soal ?></div>
 </header>
 
-<main class="container">
+<main class="quiz-page">
 
-    <div class="quiz-info">
-        <h2><?= htmlspecialchars($judul_quiz) ?></h2>
-        <p>Semangat mengerjakan, <?= htmlspecialchars($nama_siswa) ?>! 🎉</p>
+    <div class="quiz-title"><?= htmlspecialchars($judul_quiz) ?></div>
+    <p class="page-sub" style="margin:2px 0 0;">Semangat mengerjakan, <?= htmlspecialchars($nama_siswa) ?>! 🎉</p>
 
-        <div class="progress-box">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-    </div>
+    <div class="q-progress"><div id="progressBar"></div></div>
 
     <?php if (isset($pesan_error)): ?>
-        <div class="error">
-            <?= htmlspecialchars($pesan_error) ?>
-        </div>
+        <div class="alert alert-error"><?= htmlspecialchars($pesan_error) ?></div>
     <?php endif; ?>
 
     <form method="POST" id="quizForm">
 
         <?php foreach ($soal as $index => $item): ?>
 
-            <div class="question-card" style="<?= $index === 0 ? '' : 'display:none;' ?>">
+            <div class="q-card question-card" style="<?= $index === 0 ? '' : 'display:none;' ?>">
 
-                <div class="question-number">
+                <div class="q-num">
                     Soal <?= $index + 1 ?> dari <?= $total_soal ?>
+                    <?php if ((int) $item["is_surprise"] === 1): ?>
+                        &nbsp;<span class="badge badge-star">⭐ SURPRISE (+<?= (int) $item["bonus_poin"] ?> BONUS)</span>
+                    <?php endif; ?>
                 </div>
 
-                <?php if ((int) $item["is_surprise"] === 1): ?>
-                    <div class="surprise">
-                        ⭐ SURPRISE QUESTION
-                        (+<?= (int) $item["bonus_poin"] ?> BONUS)
-                    </div>
-                <?php endif; ?>
-
-                <div class="question-text">
-                    <?= nl2br(htmlspecialchars($item["pertanyaan"])) ?>
+                <div class="q-text">
+                    <?= $index + 1 ?>. <?= nl2br(htmlspecialchars($item["pertanyaan"])) ?>
                 </div>
 
                 <?php
@@ -457,16 +263,11 @@ $judul_quiz = $_SESSION["judul_quiz"] ?? "Kuis QuizKu";
                 ?>
 
                 <?php foreach ($opsi as $huruf => $isi): ?>
-                    <label class="option">
-                        <input
-                            type="radio"
-                            name="jawaban[<?= (int) $item["id_soal"] ?>]"
-                            value="<?= $huruf ?>"
-                        >
-                        <span>
-                            <strong><?= $huruf ?>.</strong>
-                            <?= htmlspecialchars($isi) ?>
-                        </span>
+                    <label class="q-opt">
+                        <input type="radio"
+                               name="jawaban[<?= (int) $item["id_soal"] ?>]"
+                               value="<?= $huruf ?>">
+                        <span><?= htmlspecialchars($isi) ?></span>
                     </label>
                 <?php endforeach; ?>
 
@@ -474,33 +275,10 @@ $judul_quiz = $_SESSION["judul_quiz"] ?? "Kuis QuizKu";
 
         <?php endforeach; ?>
 
-        <div class="navigation">
-            <button
-                type="button"
-                class="btn-prev"
-                id="prevBtn"
-                onclick="sebelumnya()"
-            >
-                ← Sebelumnya
-            </button>
-
-            <button
-                type="button"
-                class="btn-next"
-                id="nextBtn"
-                onclick="selanjutnya()"
-            >
-                Selanjutnya →
-            </button>
-
-            <button
-                type="button"
-                class="btn-submit"
-                id="submitBtn"
-                onclick="kumpulkanKuis()"
-            >
-                Kumpulkan Kuis ✓
-            </button>
+        <div class="q-nav">
+            <button type="button" class="btn btn-ghost btn-r" id="prevBtn" onclick="sebelumnya()">‹ Sebelumnya</button>
+            <button type="button" class="btn btn-primary btn-r" id="nextBtn" onclick="selanjutnya()">Selanjutnya ›</button>
+            <button type="button" class="btn btn-orange btn-r" id="submitBtn" onclick="kumpulkanKuis()" style="display:none;">Kumpulkan Kuis ✓</button>
         </div>
 
     </form>
@@ -516,25 +294,22 @@ $judul_quiz = $_SESSION["judul_quiz"] ?? "Kuis QuizKu";
     let sudahDikirim = false;
 
     const timerElement = document.getElementById("timer");
+    const timerPill = document.getElementById("timerPill");
     const progressBar = document.getElementById("progressBar");
 
     function tampilkanSoal() {
         cards.forEach((card, index) => {
-            card.style.display =
-                index === nomorSekarang ? "block" : "none";
+            card.style.display = index === nomorSekarang ? "block" : "none";
         });
 
-        document.getElementById("prevBtn").disabled =
-            nomorSekarang === 0;
-
+        document.getElementById("prevBtn").disabled = nomorSekarang === 0;
         document.getElementById("nextBtn").style.display =
-            nomorSekarang === totalSoal - 1 ? "none" : "block";
-
+            nomorSekarang === totalSoal - 1 ? "none" : "inline-flex";
         document.getElementById("submitBtn").style.display =
-            nomorSekarang === totalSoal - 1 ? "block" : "none";
+            nomorSekarang === totalSoal - 1 ? "inline-flex" : "none";
 
-        progressBar.style.width =
-            ((nomorSekarang + 1) / totalSoal * 100) + "%";
+        document.getElementById("counter").textContent = (nomorSekarang + 1) + "/" + totalSoal;
+        progressBar.style.width = ((nomorSekarang + 1) / totalSoal * 100) + "%";
     }
 
     function selanjutnya() {
@@ -552,9 +327,7 @@ $judul_quiz = $_SESSION["judul_quiz"] ?? "Kuis QuizKu";
     }
 
     function kumpulkanKuis() {
-        const semuaJawaban = document.querySelectorAll(
-            'input[type="radio"]:checked'
-        );
+        const semuaJawaban = document.querySelectorAll('input[type="radio"]:checked');
 
         if (semuaJawaban.length < totalSoal) {
             alert("Masih ada soal yang belum dijawab. Periksa kembali ya!");
@@ -571,20 +344,21 @@ $judul_quiz = $_SESSION["judul_quiz"] ?? "Kuis QuizKu";
 
         sudahDikirim = true;
         document.getElementById("submitBtn").disabled = true;
-
         document.getElementById("quizForm").submit();
     }
 
-    function jalankanTimer() {
-        let menit = Math.floor(sisaWaktu / 60);
-        let detik = sisaWaktu % 60;
+    function pad(n) { return String(n).padStart(2, "0"); }
 
-        timerElement.textContent =
-            String(menit).padStart(2, "0") + ":" +
-            String(detik).padStart(2, "0");
+    function jalankanTimer() {
+        const jam = Math.floor(sisaWaktu / 3600);
+        const menit = Math.floor((sisaWaktu % 3600) / 60);
+        const detik = sisaWaktu % 60;
+
+        timerElement.textContent = pad(jam) + ":" + pad(menit) + ":" + pad(detik);
+        timerPill.classList.toggle("danger", sisaWaktu <= 60);
 
         if (sisaWaktu <= 0) {
-            timerElement.textContent = "00:00";
+            timerElement.textContent = "00:00:00";
             alert("Waktu habis! Jawaban yang sudah dipilih akan dikumpulkan.");
             kirimKuis();
             return;
